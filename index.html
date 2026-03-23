@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>João Doguinhos | Hotel Familiar & Passeios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --brand-green: #1b4332;
+            --brand-yellow: #ffc107;
+            --brand-yellow-dark: #e6ac00;
+            --bg-light: #f8f9fa;
+            --text-dark: #1a1c1d;
+            --text-muted: #4a5354;
+            --transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #ffffff;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* --- ANIMAÇÕES DE SCROLL --- */
+        @keyframes revealScale {
+            from { opacity: 0; transform: scale(0.9) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .reveal {
+            view-timeline-name: --reveal;
+            view-timeline-axis: block;
+            animation: revealScale both;
+            animation-timeline: --reveal;
+            animation-range: entry 10% cover 30%;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.9);
+            border-bottom: 2px solid var(--brand-yellow);
+            min-height: 80px;
+        }
+
+        .navbar-brand {
+            font-weight: 900;
+            color: var(--brand-green) !important;
+            font-size: 1.5rem;
+        }
+
+        .btn-nav {
+            background: var(--brand-green);
+            color: #fff !important;
+            font-weight: 700;
+            border-radius: 50px;
+            padding: 10px 25px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-nav:hover { transform: scale(1.05); background: #081c15; }
+
+        /* --- HERO --- */
+        .hero {
+            padding: 160px 0 100px;
+            background: radial-gradient(circle at top right, #f1f8f6, #ffffff);
+            border-radius: 0 0 100px 100px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 900;
+            color: var(--brand-green);
+            line-height: 1.1;
+        }
+
+        .hero-image-wrap {
+            position: relative;
+            padding: 20px;
+        }
+
+        .hero-image-wrap img {
+            width: 100%;
+            border-radius: 40px 100px 40px 40px;
+            box-shadow: 30px 30px 0 var(--brand-yellow);
+        }
+
+        /* --- TICKER --- */
+        .ticker-wrap {
+            background: var(--brand-green);
+            color: white;
+            padding: 20px 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .ticker {
+            display: flex;
+            animation: tickerScroll 25s linear infinite;
+        }
+        .ticker span {
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-right: 50px;
+            text-transform: uppercase;
+        }
+        @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* --- CARDS DE SERVIÇO --- */
+        .service-card {
+            background: var(--bg-light);
+            border: none;
+            border-radius: 30px;
+            padding: 40px;
+            height: 100%;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            background: var(--brand-yellow);
+            transform: translateY(-10px);
+        }
+
+        .icon-box {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- MURAL DE FOTOS (GALERIA INTERATIVA) --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            height: 300px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        /* --- MAPS --- */
+        .map-container {
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 5px solid white;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--brand-green);
+            color: white;
+            padding: 80px 0 40px;
+            border-radius: 100px 100px 0 0;
+        }
+
+        @media (max-width: 991px) {
+            .hero { text-align: center; border-radius: 0 0 50px 50px; }
+            .hero-image-wrap { margin-top: 50px; }
+            .hero-image-wrap img { border-radius: 40px; box-shadow: 15px 15px 0 var(--brand-yellow); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+            <div class="container">
+                <a class="navbar-brand" href="#">JOÃO 🐾 DOGUINHOS</a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navDog">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navDog">
+                    <ul class="navbar-nav mx-auto text-center">
+                        <li class="nav-item"><a class="nav-link fw-bold px-3" href="#hotel">O Hotel</a></li>
+                        <li class="nav-item"><a class="nav-link fw-bold px-3" href="#passeios">Passeios</a></li>
+                        <li class="nav-item"><a class="nav-link fw-bold px-3" href="#fotos">Galeria</a></li>
+                    </ul>
+                    <a href="https://wa.me/5548999999999" class="btn-nav">RESERVAR VAGA</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <section class="hero">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 reveal">
+                        <span class="badge bg-warning text-dark mb-3 px-3 py-2 fs-6">Hospedagem Familiar em Floripa</span>
+                        <h1 class="hero-title mb-4">Férias de verdade para o seu <span>melhor amigo</span>.</h1>
+                        <p class="lead mb-5">Ambiente sem gaiolas, terreno gramado gigante e cuidado individualizado. Aqui seu cão é parte da nossa família.</p>
+                        <a href="#hotel" class="btn-nav py-3 px-5 fs-5">CONHECER O ESPAÇO</a>
+                    </div>
+                    <div class="col-lg-6 reveal">
+                        <div class="hero-image-wrap">
+                            <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fm=webp&q=80&w=800" width="800" height="600" fetchpriority="high" alt="Cachorros felizes brincando no gramado">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ticker-wrap">
+            <div class="ticker">
+                <span>🐾 SEM GAIOLAS</span>
+                <span>🎾 TERRENO ESPAÇOSO</span>
+                <span>📸 FOTOS E VÍDEOS DIÁRIOS</span>
+                <span>👨‍👩‍👧‍👦 AMBIENTE FAMILIAR</span>
+                <span>🚶‍♂️ PASSEIOS AGENDADOS</span>
+                <span>🐾 SEM GAIOLAS</span>
+                <span>🎾 TERRENO ESPAÇOSO</span>
+                <span>📸 FOTOS E VÍDEOS DIÁRIOS</span>
+            </div>
+        </div>
+
+        <section class="py-5" id="hotel">
+            <div class="container py-5">
+                <div class="text-center mb-5 reveal">
+                    <h2 class="display-4 fw-bold color-green">Nossos Cuidados</h2>
+                    <p class="lead">Muito mais que um hotel, um lar temporário.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 reveal">
+                        <div class="service-card">
+                            <div class="icon-box">🏠</div>
+                            <h3 class="fw-bold">Hospedagem VIP</h3>
+                            <p>Seu cão dorme dentro de casa, tem acesso livre ao quintal e monitoramento 24h. Ideal para quem não gosta de canis tradicionais.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 reveal">
+                        <div class="service-card">
+                            <div class="icon-box">🌳</div>
+                            <h3 class="fw-bold">Terreno Espaçoso</h3>
+                            <p>Área externa gramada e segura para correr, brincar e gastar energia com outros amigos sociáveis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5 bg-light" id="passeios">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 reveal">
+                        <div class="hero-image-wrap">
+                            <img src="https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?auto=format&fm=webp&q=80&w=800" width="800" height="1000" loading="lazy" alt="João caminhando com cão na guia">
+                        </div>
+                    </div>
+                    <div class="col-lg-5 offset-lg-1 reveal mt-5 mt-lg-0">
+                        <h2 class="display-5 fw-bold mb-4">Passeios que <span>Libertam</span></h2>
+                        <p class="fs-5 mb-4">Não tem tempo de passear com seu pet? Eu faço isso por você. Passeios agendados com foco em estímulo mental e gasto de energia física.</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-3">✅ Guia unificada ou peitoral de segurança.</li>
+                            <li class="mb-3">✅ Rotas variadas e seguras.</li>
+                            <li class="mb-3">✅ Grupos pequenos ou individuais.</li>
+                        </ul>
+                        <a href="https://wa.me/5548999999999" class="btn btn-warning fw-bold py-3 px-4 rounded-pill mt-3">AGENDAR UM PASSEIO</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5" id="fotos">
+            <div class="container py-5">
+                <h2 class="display-5 fw-bold text-center mb-5 reveal">Momentos de Alegria</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item reveal">
+                        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fm=webp&q=60&w=400" alt="Doguinho no jardim">
+                    </div>
+                    <div class="gallery-item reveal">
+                        <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fm=webp&q=60&w=400" alt="Cachorro feliz">
+                    </div>
+                    <div class="gallery-item reveal">
+                        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fm=webp&q=60&w=400" alt="Brincadeira de bolinha">
+                    </div>
+                    <div class="gallery-item reveal">
+                        <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fm=webp&q=60&w=400" alt="Cães interagindo">
+                    </div>
+                    <div class="gallery-item reveal">
+                        <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fm=webp&q=60&w=400" alt="Pug feliz">
+                    </div>
+                    <div class="gallery-item reveal">
+                        <img src="https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fm=webp&q=60&w=400" alt="Doguinho sorridente">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5 bg-white">
+            <div class="container py-5">
+                <div class="row align-items-center">
+                    <div class="col-lg-5 reveal mb-5 mb-lg-0">
+                        <h2 class="display-5 fw-bold mb-4">Estamos em <span>Florianópolis</span></h2>
+                        <p class="fs-5">R. Ana Maria Nunes - 88037-020<br>Santa Mônica, Florianópolis - SC</p>
+                        <p class="text-muted">Nosso terreno possui muros altos, garantindo que seu cão brinque sem riscos.</p>
+                    </div>
+                    <div class="col-lg-7 reveal">
+                        <div class="map-container">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14144.135269785802!2d-48.5132338!3d-27.5912445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95273909772c67cf%3A0xc391e604f323e0!2sFlorian%C3%B3polis%2C%20SC!5e0!3m2!1spt-BR!2sbr!4v1710000000000!5m2!1spt-BR!2sbr" 
+                                    width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5 text-center" style="background: var(--brand-yellow); padding: 100px 0 !important;">
+            <div class="container reveal">
+                <h2 class="display-3 fw-bold mb-4">Vagas limitadas por período!</h2>
+                <p class="lead mb-5 text-dark fw-bold">Garantimos a melhor experiência familiar para o seu cão.</p>
+                <a href="https://wa.me/5548999999999" class="btn btn-dark py-3 px-5 fs-4 rounded-pill shadow-lg">CHAMAR NO WHATSAPP</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container text-center">
+            <h3 class="fw-900 mb-4">JOÃO 🐾 DOGUINHOS</h3>
+            <p class="mb-1">Florianópolis, SC | Atendimento Personalizado</p>
+            <div class="mt-4">
+                <a href="#" class="text-white text-decoration-none mx-3">Instagram</a>
+                <a href="#" class="text-white text-decoration-none mx-3">WhatsApp</a>
+            </div>
+            <hr class="my-5 opacity-25">
+            <p class="small mb-0 opacity-50">© 2026 João Doguinhos. Design Premium por Leonardo Raimundo.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
